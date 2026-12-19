@@ -30,7 +30,7 @@ enum class Switching : uint8_t {
 struct AimSettings {
     // --- Player preferences ---
     AimZone zone = AimZone::kHead;      ///< Which part of a target to steer towards.
-    float strength = 0.6f;              ///< 0 to 1: how quickly the aim closes on a target.
+    float strength = 0.9f;              ///< 0 to 1: how quickly the aim closes on a target.
     float fovRadiusPx = 220.0f;         ///< Targets further than this from the crosshair are left alone.
     int priority = 0;                   ///< Which target to prefer: 0 closest to the crosshair, 1 biggest, 2 most certain.
     float yieldWhileLooking = 0.4f;     ///< Fraction of the assist kept while the player is steering themselves (at full steering).
@@ -45,12 +45,12 @@ struct AimSettings {
     float anchorRadiusPx = 250.0f;      ///< The finger never travels further than this from its anchor.
 
     // --- Fine tuning ---
-    float maxFingerSpeedPxS = 3200.0f;  ///< Ceiling on finger speed at full strength.
+    float maxFingerSpeedPxS = 6000.0f;  ///< Ceiling on finger speed at full strength.
     float deadzoneMinPx = 2.0f;         ///< No movement when this close to the aim point...
     float deadzoneBoxFraction = 0.04f;  ///< ...or this fraction of the target's height, whichever is larger.
     float lockLossSeconds = 0.15f;      ///< How long a lost target is waited for before letting go.
     float switchRatio = 0.7f;           ///< A rival must be this much closer to take over the lock...
-    float switchHoldSeconds = 0.15f;    ///< ...for this long. (Set both together with setSwitching.)
+    float switchHoldSeconds = 0.10f;    ///< ...for this long. (Set both together with setSwitching.)
 };
 
 /// What the controller wants done with the assist's finger this step.
