@@ -23,7 +23,7 @@ constexpr float kLockedFovSlack = 1.2f;
 
 /// Time constants of the approach to the target: slowest at strength 0, fastest at strength 1.
 constexpr float kSlowestTimeConstantS = 0.20f;
-constexpr float kFastestTimeConstantS = 0.025f;
+constexpr float kFastestTimeConstantS = 0.010f;
 
 /// Finger speed limit at strength 0, as a fraction of the limit at strength 1.
 constexpr float kMinSpeedShare = 0.4f;
@@ -34,7 +34,7 @@ constexpr float kFeedForwardMinSnr = 1.0f;
 constexpr float kFeedForwardFullSnr = 2.5f;
 
 /// A target must have been matched this many times before its speed is trusted for feed-forward.
-constexpr int kMinHitsForFeedForward = 4;
+constexpr int kMinHitsForFeedForward = 3;
 
 /// Size of the dead zone around a clearly moving target, as a fraction of the resting dead zone.
 constexpr float kMovingDeadzoneShare = 0.3f;
