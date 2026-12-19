@@ -42,10 +42,10 @@ struct AimSettings {
     // --- Where the assist's finger rests ---
     float anchorX = 1800.0f;            ///< Display pixels. Should be in the game's look area, away from the player's thumb.
     float anchorY = 400.0f;
-    float anchorRadiusPx = 250.0f;      ///< The finger never travels further than this from its anchor.
+    float anchorRadiusPx = 400.0f;      ///< The finger never travels further than this from its anchor.
 
     // --- Fine tuning ---
-    float maxFingerSpeedPxS = 6000.0f;  ///< Ceiling on finger speed at full strength.
+    float maxFingerSpeedPxS = 8000.0f;  ///< Ceiling on finger speed at full strength.
     float deadzoneMinPx = 2.0f;         ///< No movement when this close to the aim point...
     float deadzoneBoxFraction = 0.04f;  ///< ...or this fraction of the target's height, whichever is larger.
     float lockLossSeconds = 0.15f;      ///< How long a lost target is waited for before letting go.
