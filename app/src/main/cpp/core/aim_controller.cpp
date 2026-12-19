@@ -8,7 +8,7 @@ namespace aimbuddy {
 namespace {
 
 /// Step length assumed for the first step, and the range a measured step is clamped to.
-constexpr float kFirstStepS = 1.0f / 90.0f;
+constexpr float kFirstStepS = 1.0f / 30.0f;
 constexpr float kMinStepS = 0.002f;
 constexpr float kMaxStepS = 0.05f;
 
@@ -48,7 +48,7 @@ constexpr float kQuietErrorBoxFraction = 0.25f;
 
 /// Finger travel allowed to be on its way (moved but not yet visible on screen) is a small base
 /// amount plus a part that grows steeply with how well the camera's response is known.
-constexpr float kMinTravelCapPx = 8.0f;
+constexpr float kMinTravelCapPx = 50.0f;
 constexpr float kTravelCapRangePx = 300.0f;
 
 /// Swing detection: an error counts as on one side of the target beyond this many dead zones (or
