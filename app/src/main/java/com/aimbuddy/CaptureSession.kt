@@ -160,7 +160,7 @@ class CaptureSession(
         // frame passed on is locked (which waits for the GPU), copied and looked at for camera movement, competing
         // with the game. Detection runs at most about 60 times a second, so frames closer together than this, about
         // 70 a second, are handed back at once.
-        const val MIN_FRAME_GAP_NS = 14_000_000L
+        const val MIN_FRAME_GAP_NS = 6_944_444L
 
         // The detector looks at a region of at most 448 px, so a wider capture only costs the
         // phone GPU time without helping detection.
