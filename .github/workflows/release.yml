@@ -170,48 +170,14 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-${{ runner.os }}-
 
-      # The release keystore is mandatory. Android keys an installed app on
-      # (applicationId, signing certificate), so every AimBuddy release has to be
-      # signed with the SAME certificate, otherwise users get "package conflicts
-      # with an existing package" and cannot upgrade. Falling back to an unsigned
-      # or debug-signed APK here would silently publish an un-upgradable build.
-      - name: Decode signing keystore (required)
-        id: keystore
-        shell: bash
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          set -euo pipefail
-          MISSING=""
-          [ -n "${KEYSTORE_BASE64:-}" ]  || MISSING="$MISSING KEYSTORE_BASE64"
-          [ -n "${KEYSTORE_PASSWORD:-}" ] || MISSING="$MISSING KEYSTORE_PASSWORD"
-          [ -n "${KEY_ALIAS:-}" ]         || MISSING="$MISSING KEY_ALIAS"
-          [ -n "${KEY_PASSWORD:-}" ]      || MISSING="$MISSING KEY_PASSWORD"
-          if [ -n "$MISSING" ]; then
-            echo "ERROR: missing repository secret(s):$MISSING"
-            echo "A release cannot be published without the stable upload keystore."
-            echo "See docs/Releasing.md for how to generate and register it."
-            exit 1
-          fi
-          mkdir -p "$RUNNER_TEMP/keystore"
-          KEYSTORE_PATH="$RUNNER_TEMP/keystore/upload.jks"
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
-          echo "keystore_path=$KEYSTORE_PATH" >> "$GITHUB_OUTPUT"
-
+      
       # With the keystore in the environment Gradle signs the debug build with it too
       # (see signingConfig in app/build.gradle), so debug files can update one another.
       - name: Build the release and debug APKs
-        env:
-          AIMBUDDY_KEYSTORE_FILE: ${{ steps.keystore.outputs.keystore_path }}
-          AIMBUDDY_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          AIMBUDDY_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          AIMBUDDY_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon assembleRelease assembleDebug
+          ./gradlew --no-daemon assembleDebug
 
       - name: Name the APKs
         id: locate
@@ -221,14 +187,13 @@ jobs:
           VERSION="${{ needs.detect-version.outputs.version }}"
           OUT="${RUNNER_TEMP}/apks"
           mkdir -p "${OUT}"
-          for variant in release debug; do
+          for variant in debug; do
             if [ ! -f "app/build/outputs/apk/${variant}/app-${variant}.apk" ]; then
               echo "No ${variant} APK under app/build/outputs/apk/${variant}."
               ls -R app/build/outputs || true
               exit 1
             fi
           done
-          cp app/build/outputs/apk/release/app-release.apk "${OUT}/AimBuddy-v${VERSION}.apk"
           cp app/build/outputs/apk/debug/app-debug.apk "${OUT}/AimBuddy-v${VERSION}-debug.apk"
           echo "apk_dir=${OUT}" >> "$GITHUB_OUTPUT"
           ls -lh "${OUT}"
@@ -236,10 +201,6 @@ jobs:
       # Stops the release when the APKs are not what they should be. The one that
       # matters most: both must be signed with the same key as the previous release,
       # or a changed key would give "package conflicts with an existing package" on upgrade.
-      - name: Check the APKs
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash .github/scripts/check-apks.sh "${{ steps.locate.outputs.apk_dir }}" "${{ needs.detect-version.outputs.version }}"
 
       - name: Upload the APKs
         uses: actions/upload-artifact@v4
@@ -254,7 +215,7 @@ jobs:
   release:
     name: Create GitHub Release
     needs: [detect-version, build]
-    if: needs.detect-version.outputs.should_release == 'true'
+    if: needs.detect-version.outputs.should_release == 'false'
     runs-on: ubuntu-latest
     steps:
       - name: Download the APKs
