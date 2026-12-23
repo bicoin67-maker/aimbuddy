@@ -22,8 +22,8 @@ constexpr float kMinTargetOpacity = 1.0f;
 constexpr float kLockedFovSlack = 1.2f;
 
 /// Time constants of the approach to the target: slowest at strength 0, fastest at strength 1.
-constexpr float kSlowestTimeConstantS = 0.20f;
-constexpr float kFastestTimeConstantS = 0.010f;
+constexpr float kSlowestTimeConstantS = 0.001f;
+constexpr float kFastestTimeConstantS = 0.001f;
 
 /// Finger speed limit at strength 0, as a fraction of the limit at strength 1.
 constexpr float kMinSpeedShare = 0.4f;
@@ -48,8 +48,8 @@ constexpr float kQuietErrorBoxFraction = 0.25f;
 
 /// Finger travel allowed to be on its way (moved but not yet visible on screen) is a small base
 /// amount plus a part that grows steeply with how well the camera's response is known.
-constexpr float kMinTravelCapPx = 50.0f;
-constexpr float kTravelCapRangePx = 300.0f;
+constexpr float kMinTravelCapPx = 300.0f;
+constexpr float kTravelCapRangePx = 900.0f;
 
 /// Swing detection: an error counts as on one side of the target beyond this many dead zones (or
 /// this fraction of the target's height), and a swing is this many crossings within the window.
@@ -63,8 +63,8 @@ constexpr float kTurnMinStepPx = 0.5f;
 
 /// A swing takes the stability factor down by this share, to no less than the minimum; it comes
 /// back at this rate (per second) once the aim has been calm for a while.
-constexpr float kSwingStabilityKeep = 0.6f;
-constexpr float kMinStability = 0.2f;
+constexpr float kSwingStabilityKeep = 1.0f;
+constexpr float kMinStability = 1.0f;
 constexpr float kStabilityRecoveryPerS = 0.3f;
 constexpr float kCalmBeforeRecoveryS = 0.5f;
 
